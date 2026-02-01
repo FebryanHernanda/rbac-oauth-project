@@ -9,6 +9,7 @@ A modern full-stack web application implementing Role-Based Access Control (RBAC
 - **🐳 Dockerized:** Fully containerized development environment using Docker Compose.
 - **💪 TypeScript:** End-to-end type safety for both client and server.
 - **🐘 PostgreSQL:** Robust relational database for data persistence.
+- **✨ HeroUI:** Premium/modern UI components (formerly NextUI) for a stunning interface.
 - **🎨 Tailwind CSS v4:** Modern, utility-first styling for the frontend.
 
 ---
@@ -18,6 +19,8 @@ A modern full-stack web application implementing Role-Based Access Control (RBAC
 ### Frontend
 
 - **Framework:** React 19 (Vite)
+- **UI Components:** HeroUI (formerly NextUI)
+- **Routing:** React Router v7
 - **Styling:** Tailwind CSS v4
 - **State Management:** Zustand
 - **Data Fetching:** TanStack Query (React Query)
@@ -38,21 +41,55 @@ A modern full-stack web application implementing Role-Based Access Control (RBAC
 
 ```text
 .
-├── client/                # React Vite Frontend
+├── client/                # React Vite Frontend (Best Practice Structure)
 │   ├── src/
-│   │   ├── features/      # Feature-based logic
-│   │   ├── components/    # Reusable UI components
-│   │   └── ...
+│   │   ├── components/    # Reusable shared UI components
+│   │   ├── features/      # Feature-based modules (logic, components, hooks)
+│   │   ├── hooks/         # Global custom hooks
+│   │   ├── layouts/       # Page layouts
+│   │   ├── lib/           # Library configurations (HeroUI, Axios, etc.)
+│   │   ├── pages/         # Application pages
+│   │   ├── services/      # API service layers
+│   │   ├── store/         # Global state (Zustand)
+│   │   ├── types/         # Global TypeScript definitions
+│   │   └── utils/         # Helper functions
 │   └── Dockerfile
-├── server/                # Express TypeScript Backend
+├── server/                # Express TypeScript Backend (Modular Structure)
 │   ├── src/
-│   │   ├── db/            # Database configuration
-│   │   ├── middleware/    # Auth & RBAC middlewares
+│   │   ├── config/        # Environment & DB configurations
+│   │   ├── controllers/   # Request handlers (logic orchestration)
+│   │   ├── middleware/    # Express middlewares (Auth, RBAC, etc.)
+│   │   ├── routes/        # Route definitions
+│   │   ├── services/      # Business logic & DB queries
+│   │   ├── utils/         # Helper utilities (ApiResponse, etc.)
+│   │   ├── types/         # TypeScript definitions
 │   │   └── index.ts       # Entry point
-│   ├── migrations/        # Database migrations (pending)
+│   ├── migrations/        # Database migrations
 │   └── Dockerfile
-├── docker-compose.yml     # Orchestration for DB, Server, and Client
-└── .env                   # Environment variables
+```
+
+---
+
+## 📡 API Standards
+
+### Success Response Format
+
+```json
+{
+  "success": true,
+  "message": "Operation successful",
+  "data": { ... }
+}
+```
+
+### Error Response Format
+
+```json
+{
+  "success": false,
+  "message": "Error description",
+  "error": { ... } // Only visible in development mode
+}
 ```
 
 ---

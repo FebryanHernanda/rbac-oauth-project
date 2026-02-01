@@ -1,36 +1,19 @@
-import express, {Request, Response} from "express"
-import dotenv from "dotenv"
-import cors from "cors"
-import { Pool } from "pg"
+import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+import routes from "./routes";
 
-dotenv.config()
+dotenv.config();
 
-const app = express()
-app.use(cors())
-app.use(express.json())
+const app = express();
+const port = process.env.PORT || 8080;
 
-const port = process.env.PORT || 8080
+app.use(cors());
+app.use(express.json());
 
-const pool = new Pool({
-    connectionString: process.env.DATABASE_URL
-})
+// Main Routes
+app.use("/", routes);
 
-app.get("/health", async(req: Request, res: Response) => {
-    try {
-        const dbRes = await pool.query("SELECT NOW()")
-        res.json({
-            status: "Server TS is running",
-            db_time: dbRes.rows[0].now
-        })
-    } catch (err) {
-        res.status(500).json({
-            error : "DB Connection Failed", 
-        })
-        console.log(err)
-    }
-})
-
-
-app.listen(port, ()=>{
-    console.log(`TS Server ready at http://localhost:${port}`)
-})
+app.listen(port, () => {
+    console.log(`🚀 Server is running on http://localhost:${port}`);
+});
